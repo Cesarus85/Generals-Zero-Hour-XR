@@ -100,6 +100,29 @@ fixes.
   The owner signs them. Rebuild before release if anything changes.
 - The older local debug APK `build/apk/Generals-Zero-Hour-XR.apk` is
   `1.2.36-frame-probe.3` and predates the `InsetUtil` fix.
+- **The `InsetUtil` picker fix is not verified on the device.** The alpha
+  notes already list it as fixed. Verify it before publishing, or reword the
+  notes.
+- **The owner's Frame is in a reset state.** During the first-run test:
+  - the app data was cleared;
+  - the `MANAGE_EXTERNAL_STORAGE` appop was reset to `default`;
+  - `/sdcard/.generalszh_gamepath.txt` was renamed to `.bak`.
+
+  The Frame went to standby before anything was restored. The backup (marker
+  files, setup prefs, language, XR layout) is in the worktree's untracked
+  `logs/frame-backup/`.
+
+## Local companion note
+
+A second, untracked handoff note `HANDOFF_STEAM_FRAME_ALPHA.md` (same
+directory) was written by the previous session on 2026-11-30. It contains
+machine-specific operational detail that must not be committed:
+- the owner's signing command;
+- the exact verify-and-restore procedure for the Frame (debug APK, `run-as`);
+- the pre-release publication steps;
+- remaining Quest housekeeping.
+
+Read it after this file. Do not commit it.
 
 ## Host test status (re-checked 2026-11-30)
 
@@ -142,13 +165,12 @@ Re-run the full list before opening the PR rather than trusting these logs.
    branch APK: passthrough layer, Ground View, Meta keyboard, the folder
    picker, and a LAN lobby. Then open a PR to `main`. Do not merge without the
    owner's OK.
-2. **Frame alpha release.** After the owner signs: hash, fill the
-   `SHA256_PENDING` placeholder, record the checkpoint in
-   RELEASE_PREPARATION_XR.md, and publish as a pre-release only on request.
+2. **Frame alpha release:** see the first assignment below.
 3. **Text entry without the Meta keyboard.** Direct Connect IP, player names and
    chat cannot be typed on the Frame. An in-app XR keyboard is needed, used only
-   when `XR_META_virtual_keyboard` is missing. Agree the design with the owner
-   first.
+   when `XR_META_virtual_keyboard` is missing. The old custom controller
+   keyboard is in git history at `36571c3` (`xrTextKeyboardLayout`,
+   `XrGameBoot_DirectConnectText*`). Agree the design with the owner first.
 4. **Refresh rate and foveation.** `XR_FB_display_refresh_rate` and
    `XR_FB_foveation*` exist on the Frame. Valve documents only the Vulkan
    foveation variant, so check whether GLES foveation is effective. Relate this
@@ -164,12 +186,19 @@ Re-run the full list before opening the PR rather than trusting these logs.
 
 ## First assignment to the receiving harness
 
-Item 1 only. Re-run the complete Quest test list on the branch head. Build
-`android-vulkan` and a debug XR APK with a clear test version name (for example
-`1.2.37-frame-alpha.1-qa.1`). Write down the exact physical Quest checks the
-owner should run, and open a draft PR to `main` with these contents:
-- summary of the changed files and the Quest impact table above;
-- test results and the APK SHA-256;
-- the open physical checks.
+Finish the alpha that the owner already agreed to (details in the local
+companion note):
 
-Report back before starting any new feature.
+1. The owner signs the release APK.
+2. Verify the signature, version, non-debuggable manifest and absence of
+   retail data.
+3. With the owner's Frame awake and Lepton Development running, use the debug
+   APK to verify the picker fix and restore the owner's Frame setup from
+   `logs/frame-backup/`.
+4. Install the signed APK and smoke-test it.
+5. Fill in the hash and record the release state in the docs.
+6. Publish the GitHub **pre-release** only when the owner confirms. 1.2.36
+   stays Latest.
+
+Then take item 1 of the open items: Quest non-regression and a draft PR to
+`main`. Report back before starting any new feature.
