@@ -5,6 +5,11 @@ port. No device was connected and nothing was built, installed or published
 while preparing this document. The device facts below come from the owner's
 2026-11-01 session (see `docs/DEV_BLOG/2026-11-DIARY.md`).
 
+**Re-checked 2026-12-09:** no changes since 2026-11-30.
+- No new commits on `main` or this branch.
+- No signed APK, release or pull request.
+- The Frame reset state described below is presumably unchanged.
+
 ## Desired outcome and exact starting point
 
 Generals: Zero Hour XR runs on Valve's Steam Frame from the **same APK** as on
